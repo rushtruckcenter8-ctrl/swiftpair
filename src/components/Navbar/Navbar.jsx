@@ -184,12 +184,12 @@ function Navbar() {
                   <span>(630) 392-6723</span>
                 </a> */}
                 <a
-                  href="mailto:contact@swiftpairlogistics.com"
+                  href="mailto:contact@swiftpairexpress.com"
                   className="flex items-center space-x-2 hover:text-white/90 transition-colors font-medium"
                 >
                   <Mail className="h-4 w-4" />
                   <span className="hidden xl:inline">
-                    contact@swiftpairlogistics.com
+                    contact@swiftpairexpress.com
                   </span>
                   <span className="xl:hidden">Email Us</span>
                 </a>
@@ -220,9 +220,9 @@ function Navbar() {
               >
                 <Image
                   src="/images/track_logo.png"
-                  alt="SwiftPair Logistics - International Transport and Logistics"
-                 width={90}
-                 height={90}
+                  alt="Swiftpair Express - International Transport and Logistics"
+                  width={90}
+                  height={90}
                   className="object-cover"
                   priority
                 />
@@ -381,12 +381,12 @@ function Navbar() {
                 <span className="font-medium">(630) 392-6723</span>
               </a> */}
               <a
-                href="mailto:contact@swiftpairlogistics.com"
+                href="mailto:contact@swiftpairexpress.com"
                 className="flex items-center space-x-3 text-gray-700 hover:text-[#f97316] transition-colors p-2 rounded-lg hover:bg-white"
               >
                 <Mail className="h-5 w-5" />
                 <span className="font-medium text-sm">
-                  contact@swiftpairlogistics.com
+                  contact@swiftpairexpress.com
                 </span>
               </a>
               <div className="flex items-center space-x-3 text-gray-600 p-2">

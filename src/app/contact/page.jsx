@@ -34,7 +34,7 @@ function Page() {
     try {
       const { firstName, lastName, phoneNumber, email, address, message } =
         formData;
-      const mailtoLink = `mailto:contact@swiftpairlogistics.com?subject=Contact%20Form%20Submission&body=Name:%20${firstName}%20${lastName}%0APhone%20Number:%20${phoneNumber}%0AEmail:%20${email}%0AAddress/State:%20${address}%0AMessage/Comment:%20${message}`;
+      const mailtoLink = `mailto:contact@swiftpairexpress.com?subject=Contact%20Form%20Submission&body=Name:%20${firstName}%20${lastName}%0APhone%20Number:%20${phoneNumber}%0AEmail:%20${email}%0AAddress/State:%20${address}%0AMessage/Comment:%20${message}`;
       window.location.href = mailtoLink;
 
       setFormStatus({
@@ -133,10 +133,10 @@ function Page() {
                             Email
                           </p>
                           <a
-                            href="mailto:contact@swiftpairlogistics.com"
+                            href="mailto:contact@swiftpairexpress.com"
                             className="font-semibold text-base sm:text-lg break-all hover:text-orange-200 transition-colors"
                           >
-                            contact@swiftpairlogistics.com{" "}
+                            contact@swiftpairexpress.com{" "}
                           </a>
                         </div>
                       </div>
@@ -246,13 +246,14 @@ function Page() {
                               United Kingdom Office
                             </p>
                             <p className="text-sm text-white/90 leading-relaxed">
-                              No. 1, London Gateway, Corringham, Stanford-le-Hope SS17 9DY, United Kingdom
+                              No. 1, London Gateway, Corringham,
+                              Stanford-le-Hope SS17 9DY, United Kingdom
                             </p>
                             <p className="font-semibold text-sm sm:text-base mt-3">
                               Australian Office
                             </p>
                             <p className="text-sm text-white/90 leading-relaxed">
-                             27/49 Nelson Rd, Yennora NSW 2161, Australia
+                              27/49 Nelson Rd, Yennora NSW 2161, Australia
                             </p>
                           </div>
                         </div>
@@ -620,7 +621,8 @@ function Page() {
                     What areas do you service?
                   </h3>
                   <p className="text-gray-700 leading-relaxed">
-                    We cover 220+ destinations globally. Get in touch to confirm availability for your route.
+                    We cover 220+ destinations globally. Get in touch to confirm
+                    availability for your route.
                   </p>
                 </div>
               </div>
@@ -654,7 +656,8 @@ function Page() {
                     How can I track my shipment?
                   </h3>
                   <p className="text-gray-700 leading-relaxed">
-                    Use your tracking number on our shipment page for live updates.
+                    Use your tracking number on our shipment page for live
+                    updates.
                   </p>
                 </div>
               </div>
@@ -725,7 +728,8 @@ function Page() {
                     Do you offer insurance for shipments?
                   </h3>
                   <p className="text-gray-700 leading-relaxed">
-                    Yes — comprehensive coverage is available for all shipment types.
+                    Yes — comprehensive coverage is available for all shipment
+                    types.
                   </p>
                 </div>
               </div>
@@ -742,7 +746,7 @@ function Page() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <a
-                  href="mailto:contact@swiftpairlogistics.com"
+                  href="mailto:contact@swiftpairexpress.com"
                   className="inline-flex items-center text-[#f97316] font-semibold hover:text-[#ea580c] transition-colors text-base"
                 >
                   <svg

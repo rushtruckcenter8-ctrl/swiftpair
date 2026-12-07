@@ -41,10 +41,16 @@ export const POST = async (req) => {
 
     // Extract featuredImage from the request data
     const { featuredImage, ...otherData } = shipmentData;
-    
+
     // Debug: Log expectedDeliveryDate to verify it's being received
-    console.log("Expected Delivery Date received:", shipmentData.expectedDeliveryDate);
-    console.log("Other data includes expectedDeliveryDate:", otherData.expectedDeliveryDate);
+    console.log(
+      "Expected Delivery Date received:",
+      shipmentData.expectedDeliveryDate,
+    );
+    console.log(
+      "Other data includes expectedDeliveryDate:",
+      otherData.expectedDeliveryDate,
+    );
 
     // Process image if it exists
     if (
@@ -71,7 +77,7 @@ export const POST = async (req) => {
             message: "Failed to upload image",
             error: uploadError.message,
           }),
-          { status: 400 }
+          { status: 400 },
         );
       }
     } else if (featuredImage) {
@@ -80,7 +86,7 @@ export const POST = async (req) => {
         JSON.stringify({
           message: "Invalid image format. Must be a base64 data URL string.",
         }),
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -88,7 +94,7 @@ export const POST = async (req) => {
     if (foundShipment) {
       return new NextResponse(
         JSON.stringify({ message: "Shipment for this sender already exists" }),
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -101,16 +107,19 @@ export const POST = async (req) => {
       featuredImage: imageData, // Use the uploaded image data or null
       projectId: process.env.PROJECT_ID || "tracking_170", // Add project identifier
     };
-    
+
     // Explicitly set expectedDeliveryDate if it exists
     if (shipmentData.expectedDeliveryDate !== undefined) {
       shipmentToSave.expectedDeliveryDate = shipmentData.expectedDeliveryDate;
     } else if (otherData.expectedDeliveryDate !== undefined) {
       shipmentToSave.expectedDeliveryDate = otherData.expectedDeliveryDate;
     }
-    
-    console.log("Shipment to save - expectedDeliveryDate:", shipmentToSave.expectedDeliveryDate);
-    
+
+    console.log(
+      "Shipment to save - expectedDeliveryDate:",
+      shipmentToSave.expectedDeliveryDate,
+    );
+
     const newShipment = new Shipmentthree(shipmentToSave);
 
     await newShipment.save();
@@ -118,7 +127,7 @@ export const POST = async (req) => {
     try {
       const resend = new Resend(process.env.RESEND_API_KEY);
       await resend.emails.send({
-        from: "SwiftPair Logistics <contact@swiftpairlogistics.com>",
+        from: "Swiftpair Express <contact@swiftpairexpress.com>",
         to: [shipmentData.receiverEmail],
         ...(shipmentData.senderEmail && { cc: [shipmentData.senderEmail] }),
         subject: `Shipment Confirmation - Tracking #${trackingNumber}`,
@@ -136,7 +145,7 @@ export const POST = async (req) => {
                 <div style="background:#fff7e6;padding:15px;margin-bottom:20px;border-left:4px solid #ff9800;">
                   <p style="margin:0 0 10px 0;font-weight:bold;color:#e65100;">Important Notice</p>
                   <p style="margin:0 0 10px 0;">Dear Client, your package is currently <strong>pending</strong>. Please verify your delivery information is correct so we can proceed.</p>
-                  <p style="margin:0;">Contact us at <a href="mailto:contact@swiftpairlogistics.com" style="color:#0066cc;">contact@swiftpairlogistics.com</a> to confirm.</p>
+                  <p style="margin:0;">Contact us at <a href="mailto:contact@swiftpairexpress.com" style="color:#0066cc;">contact@swiftpairexpress.com</a> to confirm.</p>
                 </div>
                 <h2 style="color:#555;font-size:18px;margin-bottom:15px;">Shipment Details</h2>
                 <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
@@ -147,12 +156,12 @@ export const POST = async (req) => {
                   <tr><td style="padding:8px 0;color:#666;">Destination:</td><td style="padding:8px 0;"><strong>${shipmentData.destination}</strong></td></tr>
                 </table>
                 <div style="text-align:center;margin:30px 0;">
-                  <a href="https://www.swiftpairlogistics.com/shipment?num=${trackingNumber}" style="background:#f97316;color:white;padding:12px 30px;text-decoration:none;font-weight:bold;">Track Your Shipment</a>
+                  <a href="https://www.swiftpairexpress.com/shipment?num=${trackingNumber}" style="background:#f97316;color:white;padding:12px 30px;text-decoration:none;font-weight:bold;">Track Your Shipment</a>
                 </div>
-                <p style="color:#666;font-size:14px;margin-top:30px;">Thank you for choosing SwiftPair Logistics. Questions? <a href="mailto:contact@swiftpairlogistics.com" style="color:#0066cc;">contact@swiftpairlogistics.com</a></p>
+                <p style="color:#666;font-size:14px;margin-top:30px;">Thank you for choosing Swiftpair Express. Questions? <a href="mailto:contact@swiftpairexpress.com" style="color:#0066cc;">contact@swiftpairexpress.com</a></p>
               </div>
               <div style="text-align:center;margin-top:20px;color:#999;font-size:12px;">
-                <p>© ${new Date().getFullYear()} SwiftPair Logistics. All rights reserved.</p>
+                <p>© ${new Date().getFullYear()} Swiftpair Express. All rights reserved.</p>
               </div>
             </div>
           </body>
@@ -169,7 +178,7 @@ export const POST = async (req) => {
         ...newShipment.toObject(),
         message: "Shipment created successfully",
       }),
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error) {
     console.error("Error creating shipment:", error);
@@ -178,7 +187,7 @@ export const POST = async (req) => {
         message: "Internal Server Error",
         error: error.message,
       }),
-      { status: 500 }
+      { status: 500 },
     );
   }
 };

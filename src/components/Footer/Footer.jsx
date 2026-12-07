@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 function Footer() {
   const handleSubmit = (e) => {
     e.preventDefault();
-    const mailtoLink = `mailto:contact@swiftpairlogistics.com?subject=Contact%20Form`;
+    const mailtoLink = `mailto:contact@swiftpairexpress.com?subject=Contact%20Form`;
     window.location.href = mailtoLink;
   };
 
@@ -36,13 +36,14 @@ function Footer() {
                   src="/images/track_logo2.png"
                   width={140}
                   height={140}
-                  alt="SwiftPair Logistics - International Transport and Logistics"
+                  alt="Swiftpair Express - International Transport and Logistics"
                   className="h-24 w-auto object-contain filter brightness-0 invert"
                   priority
                 />
               </div>
               <p className="text-gray-200 mb-6 text-sm leading-relaxed">
-                Moving goods across 220+ destinations for 30 years. Speed, security, and precision — every time.
+                Moving goods across 220+ destinations for 30 years. Speed,
+                security, and precision — every time.
               </p>
 
               {/* Social Media Icons */}
@@ -108,7 +109,7 @@ function Footer() {
                     className="bg-white text-[#f97316] overflow-hidden py-2 px-4 font-medium hover:bg-gray-100 transition-colors w-full text-left"
                     style={{ borderRadius: 0 }}
                   >
-                    contact@swiftpairlogistics.com{" "}
+                    contact@swiftpairexpress.com{" "}
                   </button>
                 </form>
                 {/* <div className="bg-white/10 p-3" style={{ borderRadius: 0 }}>
@@ -127,8 +128,13 @@ function Footer() {
                     <p className="font-semibold text-white">US Office:</p>
                     <p>50 Heller Rd B, Bellmawr, NJ 08031, United States</p>
                     <p className="font-semibold text-white mt-2">UK Office:</p>
-                    <p>No. 1, London Gateway, Corringham, Stanford-le-Hope SS17 9DY, United Kingdom</p>
-                    <p className="font-semibold text-white mt-2">Australian Office:</p>
+                    <p>
+                      No. 1, London Gateway, Corringham, Stanford-le-Hope SS17
+                      9DY, United Kingdom
+                    </p>
+                    <p className="font-semibold text-white mt-2">
+                      Australian Office:
+                    </p>
                     <p>27/49 Nelson Rd, Yennora NSW 2161, Australia</p>
                   </div>
                 </div>
@@ -441,7 +447,8 @@ function Footer() {
             <div className="max-w-xl mx-auto text-center">
               <h3 className="text-xl font-bold mb-4">Stay Updated</h3>
               <p className="text-gray-200 mb-6">
-                Get logistics insights, shipping tips, and exclusive offers delivered to your inbox.
+                Get logistics insights, shipping tips, and exclusive offers
+                delivered to your inbox.
               </p>
               <form className="flex flex-col sm:flex-row gap-2">
                 <input
@@ -465,7 +472,7 @@ function Footer() {
           {/* Footer Bottom */}
           <div className="border-t border-white/20 pt-6 flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-300 text-sm mb-4 md:mb-0">
-              &copy; {year} SwiftPair Logistics. All Rights Reserved
+              &copy; {year} Swiftpair Express. All Rights Reserved
             </p>
 
             <div className="flex space-x-6">

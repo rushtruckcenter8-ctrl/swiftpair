@@ -13,17 +13,16 @@ const quicksand = Quicksand({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.swiftpairlogistics.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.swiftpairexpress.com";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default:
-      "SwiftPair Logistics — Global Freight, Delivered.",
-    template: "%s | SwiftPair Logistics",
+    default: "Swiftpair Express — Global Freight, Delivered.",
+    template: "%s | Swiftpair Express",
   },
   description:
-    "From local parcels to international freight — SwiftPair Logistics ships to 220+ destinations with real-time tracking, air, ocean, and road freight solutions.",
+    "From local parcels to international freight — Swiftpair Express ships to 220+ destinations with real-time tracking, air, ocean, and road freight solutions.",
   keywords: [
     "international shipping",
     "logistics company",
@@ -38,11 +37,11 @@ export const metadata = {
     "air freight",
     "ocean freight",
     "road freight",
-    "SwiftPair Logistics",
+    "Swiftpair Express",
   ],
-  authors: [{ name: "SwiftPair Logistics" }],
-  creator: "SwiftPair Logistics",
-  publisher: "SwiftPair Logistics",
+  authors: [{ name: "Swiftpair Express" }],
+  creator: "Swiftpair Express",
+  publisher: "Swiftpair Express",
   formatDetection: {
     email: false,
     address: false,
@@ -52,26 +51,25 @@ export const metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "SwiftPair Logistics",
-    title: "SwiftPair Logistics — Move Anything, Anywhere",
+    siteName: "Swiftpair Express",
+    title: "Swiftpair Express — Move Anything, Anywhere",
     description:
-      "220+ destinations. 30 years of experience. 98% on-time delivery. SwiftPair Logistics.",
+      "220+ destinations. 30 years of experience. 98% on-time delivery. Swiftpair Express.",
     images: [
       {
         url: "/images/track_logo.png",
         width: 1200,
         height: 630,
-        alt: "SwiftPair Logistics Logo",
+        alt: "Swiftpair Express Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SwiftPair Logistics — Move Anything, Anywhere",
-    description:
-      "Fast, reliable freight across 220+ destinations worldwide.",
+    title: "Swiftpair Express — Move Anything, Anywhere",
+    description: "Fast, reliable freight across 220+ destinations worldwide.",
     images: ["/images/track_logo.png"],
-    creator: "@swiftpairlogistics",
+    creator: "@swiftpairexpress",
   },
   robots: {
     index: true,
@@ -109,7 +107,7 @@ export default function RootLayout({ children }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "SwiftPair Logistics",
+    name: "Swiftpair Express",
     url: siteUrl,
     logo: `${siteUrl}/images/track_logo.png`,
     description: "International Transport and Logistics Company",
@@ -117,7 +115,7 @@ export default function RootLayout({ children }) {
       "@type": "ContactPoint",
       // telephone: "+1-630-392-6723",
       contactType: "Customer Service",
-      email: "contact@swiftpairlogistics.com",
+      email: "contact@swiftpairexpress.com",
       availableLanguage: ["English"],
     },
     sameAs: [
@@ -147,7 +145,7 @@ export default function RootLayout({ children }) {
     serviceType: "Logistics and Transportation",
     provider: {
       "@type": "Organization",
-      name: "SwiftPair Logistics",
+      name: "Swiftpair Express",
     },
     areaServed: {
       "@type": "Place",

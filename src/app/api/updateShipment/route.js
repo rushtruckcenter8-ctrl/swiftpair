@@ -30,7 +30,7 @@ export const POST = async (req, res) => {
       console.error("Updated data or status is missing");
       return new NextResponse(
         JSON.stringify({ message: "Updated data or status is missing" }),
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -45,7 +45,7 @@ export const POST = async (req, res) => {
       console.log("Shipment not found:", trackingNumber);
       return new NextResponse(
         JSON.stringify({ message: "Shipment not found" }),
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -65,7 +65,7 @@ export const POST = async (req, res) => {
       try {
         const resend = new Resend(process.env.RESEND_API_KEY);
         await resend.emails.send({
-          from: "SwiftPair Logistics <contact@swiftpairlogistics.com>",
+          from: "Swiftpair Express <contact@swiftpairexpress.com>",
           to: [shipment.receiverEmail],
           ...(shipment.senderEmail && { cc: [shipment.senderEmail] }),
           subject: `Shipment Status Update - Tracking #${trackingNumber}`,
@@ -75,9 +75,9 @@ export const POST = async (req, res) => {
               <p style="font-size:14px;margin-top:10px;">The status of your shipment <strong>${trackingNumber}</strong> has been updated to: <strong style="color:#f97316;">${updatedData.status}</strong>.</p>
               ${updatedData.comments ? `<p style="font-size:14px;margin-top:5px;">Comment: ${updatedData.comments}</p>` : ""}
               <div style="margin-top:20px;">
-                <a href="https://www.swiftpairlogistics.com/shipment?num=${trackingNumber}" style="background:#f97316;color:white;padding:10px 24px;text-decoration:none;font-weight:bold;">Track Shipment</a>
+                <a href="https://www.swiftpairexpress.com/shipment?num=${trackingNumber}" style="background:#f97316;color:white;padding:10px 24px;text-decoration:none;font-weight:bold;">Track Shipment</a>
               </div>
-              <p style="font-size:14px;margin-top:20px;color:#555;">Questions? <a href="mailto:contact@swiftpairlogistics.com" style="color:#f97316;">contact@swiftpairlogistics.com</a></p>
+              <p style="font-size:14px;margin-top:20px;color:#555;">Questions? <a href="mailto:contact@swiftpairexpress.com" style="color:#f97316;">contact@swiftpairexpress.com</a></p>
             </div>
           `,
         });
@@ -97,7 +97,7 @@ export const POST = async (req, res) => {
         message: "Internal Server Error",
         error: error.message,
       }),
-      { status: 500 }
+      { status: 500 },
     );
   }
 };

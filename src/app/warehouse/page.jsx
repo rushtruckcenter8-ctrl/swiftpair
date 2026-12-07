@@ -83,7 +83,7 @@ function Page() {
               <div className="grid md:grid-cols-2 gap-8 mb-8">
                 <div className="space-y-4 text-gray-700">
                   <p className="leading-relaxed text-lg">
-                    SwiftPair Logistics operates modern, fully-equipped warehouse
+                    Swiftpair Express operates modern, fully-equipped warehouse
                     facilities designed to meet the most demanding storage and
                     distribution requirements. Our strategically located
                     warehouses provide secure, climate-controlled environments
@@ -466,8 +466,8 @@ function Page() {
                 </h2>
 
                 <p className="mb-6 text-white/95 leading-relaxed text-lg max-w-4xl">
-                  Partner with SwiftPair Logistics for comprehensive warehouse
-                  and distribution services that integrate seamlessly with your
+                  Partner with Swiftpair Express for comprehensive warehouse and
+                  distribution services that integrate seamlessly with your
                   global shipping operations. Our state-of-the-art facilities,
                   advanced WMS technology, and expert logistics team ensure your
                   inventory is managed efficiently from storage to final
@@ -670,7 +670,7 @@ function Page() {
               </p>
 
               <p className="text-gray-700 mb-10 leading-relaxed">
-                Join hundreds of businesses that trust SwiftPair Logistics for
+                Join hundreds of businesses that trust Swiftpair Express for
                 their warehouse and distribution needs. From secure storage to
                 efficient fulfillment, we provide end-to-end solutions that
                 integrate seamlessly with your supply chain.

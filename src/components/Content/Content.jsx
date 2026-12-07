@@ -154,7 +154,7 @@ function Content() {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
     if (ref.current) {
       observer.observe(ref.current);
@@ -184,7 +184,7 @@ function Content() {
 
         // Check for pending tracking number from sessionStorage
         const pendingTrackingNumber = sessionStorage.getItem(
-          "pendingTrackingNumber"
+          "pendingTrackingNumber",
         );
         if (pendingTrackingNumber) {
           setTrackingNumber(pendingTrackingNumber);
@@ -422,7 +422,7 @@ function Content() {
             </div>
 
             <p className="text-gray-600 mb-4 text-lg">
-              With over 25 years of experience, SwiftPair Logistics has
+              With over 25 years of experience, Swiftpair Express has
               established itself as a trusted leader in express courier
               services. We connect businesses and individuals across 220+
               destinations worldwide, delivering packages with speed, security,
@@ -547,7 +547,8 @@ function Content() {
             </h1>
             <div className="w-20 h-1 bg-[#f97316] mx-auto mb-6"></div>
             <p className="text-gray-600 text-lg">
-              Every shipment — domestic or international — handled with the same care, speed, and attention to detail.
+              Every shipment — domestic or international — handled with the same
+              care, speed, and attention to detail.
             </p>
           </div>
 
@@ -563,7 +564,7 @@ function Content() {
               </div>
 
               <p className="text-gray-600 mb-6 text-lg">
-                At SwiftPair Logistics, we leverage advanced logistics technology
+                At Swiftpair Express, we leverage advanced logistics technology
                 and a global network of partners to ensure your shipments reach
                 their destination quickly and securely. Our experienced team
                 handles everything from customs clearance to final delivery.
@@ -760,7 +761,7 @@ function Content() {
             </h1>
             <div className="w-20 h-1 bg-[#f97316] mx-auto mb-6"></div>
             <p className="text-gray-600 text-lg">
-              At SwiftPair Logistics Courier, we've streamlined the shipping
+              At Swiftpair Express Courier, we've streamlined the shipping
               process to make your experience seamless and worry-free. From
               booking to delivery, we handle every step with precision and care.
             </p>
@@ -1091,7 +1092,7 @@ function Content() {
             <p className="mt-4 text-gray-600">
               Need help?{" "}
               <a
-                href="mailto:contact@swiftpairlogistics.com"
+                href="mailto:contact@swiftpairexpress.com"
                 className="text-[#f97316] font-medium hover:underline"
               >
                 Email us
@@ -1154,14 +1155,14 @@ function Content() {
                         index === 0
                           ? "/images/Bruce-and-Jet.webp"
                           : index === 1
-                          ? "/images/Faces-400x400px-1_1_07-thegem-person.webp"
-                          : index === 2
-                          ? "/images/Faces-400x400px-1_1_18-thegem-person.webp"
-                          : index === 3
-                          ? "/images/Faces-400x400px-1_1_28-thegem-person.webp"
-                          : index === 4
-                          ? "/images/gettyimages-1219356771-640x640.jpg"
-                          : "/blank-profile-picture-973460_640.png"
+                            ? "/images/Faces-400x400px-1_1_07-thegem-person.webp"
+                            : index === 2
+                              ? "/images/Faces-400x400px-1_1_18-thegem-person.webp"
+                              : index === 3
+                                ? "/images/Faces-400x400px-1_1_28-thegem-person.webp"
+                                : index === 4
+                                  ? "/images/gettyimages-1219356771-640x640.jpg"
+                                  : "/blank-profile-picture-973460_640.png"
                       }
                       width={120}
                       height={120}
@@ -1192,16 +1193,16 @@ function Content() {
                       {index === 0
                         ? "Michael & Sarah T."
                         : index === 1
-                        ? "Rebecca W."
-                        : index === 2
-                        ? "David & Emma L."
-                        : index === 3
-                        ? "James K."
-                        : index === 4
-                        ? "Thomas H."
-                        : index === 5
-                        ? "Sophia R."
-                        : "Alexandra M."}
+                          ? "Rebecca W."
+                          : index === 2
+                            ? "David & Emma L."
+                            : index === 3
+                              ? "James K."
+                              : index === 4
+                                ? "Thomas H."
+                                : index === 5
+                                  ? "Sophia R."
+                                  : "Alexandra M."}
                     </h3>
                     <div className="flex items-center">
                       {[...Array(5)].map((_, i) => (
@@ -1228,18 +1229,18 @@ function Content() {
                   <div className="absolute -top-3 left-5 w-6 h-6 bg-gray-50 rotate-45 z-0"></div>
                   <p className="text-gray-600 relative z-10 italic">
                     {index === 0
-                      ? "I am posting this testimonial to appreciate the work that SwiftPair Logistics did for me and my wife. Our new pet was safely transported to us at a very affordable price. The care and attention they showed was exceptional."
+                      ? "I am posting this testimonial to appreciate the work that Swiftpair Express did for me and my wife. Our new pet was safely transported to us at a very affordable price. The care and attention they showed was exceptional."
                       : index === 1
-                      ? "Thank you SwiftPair Logistics for helping us ship our discreet parcel and keeping it safe during transit to the UK. This is the second time we've used your services, and we're consistently impressed with your professionalism."
-                      : index === 2
-                      ? "Bruce and Jet have landed safely in our arms in San Francisco! I cannot thank the entire SwiftPair Logistics team enough for helping us with this process from EU to America. Your flexibility when we had to reschedule due to my husband's emergency surgery was remarkable."
-                      : index === 3
-                      ? "I had to share my experience with SwiftPair Logistics after the exceptional service I received. Their team was professional, responsive, and the pricing was the best part - truly affordable without compromising on quality."
-                      : index === 4
-                      ? "SwiftPair Logistics transported my car from the USA to Australia after my job transfer. The service saved me thousands compared to buying a new vehicle, and the car arrived in perfect condition."
-                      : index === 5
-                      ? "I've been using SwiftPair Logistics for all my international shipping needs, and I couldn't be more satisfied. Their service is top-notch, with prompt deliveries and excellent customer support. The tracking system keeps me informed every step of the way."
-                      : "SwiftPair Logistics made my shipping experience seamless and hassle-free. Their professional team handled my items with care, and the shipment arrived ahead of schedule. The communication throughout was fantastic, making it easy to track my package."}
+                        ? "Thank you Swiftpair Express for helping us ship our discreet parcel and keeping it safe during transit to the UK. This is the second time we've used your services, and we're consistently impressed with your professionalism."
+                        : index === 2
+                          ? "Bruce and Jet have landed safely in our arms in San Francisco! I cannot thank the entire Swiftpair Express team enough for helping us with this process from EU to America. Your flexibility when we had to reschedule due to my husband's emergency surgery was remarkable."
+                          : index === 3
+                            ? "I had to share my experience with Swiftpair Express after the exceptional service I received. Their team was professional, responsive, and the pricing was the best part - truly affordable without compromising on quality."
+                            : index === 4
+                              ? "Swiftpair Express transported my car from the USA to Australia after my job transfer. The service saved me thousands compared to buying a new vehicle, and the car arrived in perfect condition."
+                              : index === 5
+                                ? "I've been using Swiftpair Express for all my international shipping needs, and I couldn't be more satisfied. Their service is top-notch, with prompt deliveries and excellent customer support. The tracking system keeps me informed every step of the way."
+                                : "Swiftpair Express made my shipping experience seamless and hassle-free. Their professional team handled my items with care, and the shipment arrived ahead of schedule. The communication throughout was fantastic, making it easy to track my package."}
                   </p>
                 </div>
 
@@ -1262,16 +1263,16 @@ function Content() {
                       {index === 0
                         ? "November 15, 2025"
                         : index === 1
-                        ? "November 8, 2025"
-                        : index === 2
-                        ? "October 28, 2025"
-                        : index === 3
-                        ? "October 20, 2025"
-                        : index === 4
-                        ? "October 12, 2025"
-                        : index === 5
-                        ? "October 5, 2025"
-                        : "September 28, 2025"}
+                          ? "November 8, 2025"
+                          : index === 2
+                            ? "October 28, 2025"
+                            : index === 3
+                              ? "October 20, 2025"
+                              : index === 4
+                                ? "October 12, 2025"
+                                : index === 5
+                                  ? "October 5, 2025"
+                                  : "September 28, 2025"}
                     </span>
                   </div>
                   <div className="flex items-center">
@@ -1298,16 +1299,16 @@ function Content() {
                       {index === 0
                         ? "Chicago, USA"
                         : index === 1
-                        ? "London, UK"
-                        : index === 2
-                        ? "San Francisco, USA"
-                        : index === 3
-                        ? "Toronto, Canada"
-                        : index === 4
-                        ? "Sydney, Australia"
-                        : index === 5
-                        ? "Berlin, Germany"
-                        : "Paris, France"}
+                          ? "London, UK"
+                          : index === 2
+                            ? "San Francisco, USA"
+                            : index === 3
+                              ? "Toronto, Canada"
+                              : index === 4
+                                ? "Sydney, Australia"
+                                : index === 5
+                                  ? "Berlin, Germany"
+                                  : "Paris, France"}
                     </span>
                   </div>
                 </div>
@@ -1324,16 +1325,16 @@ function Content() {
                       {index === 0
                         ? "Pet Transport"
                         : index === 1
-                        ? "Secure Shipping"
-                        : index === 2
-                        ? "Pet Relocation"
-                        : index === 3
-                        ? "Express Delivery"
-                        : index === 4
-                        ? "Vehicle Transport"
-                        : index === 5
-                        ? "International Shipping"
-                        : "Premium Logistics"}
+                          ? "Secure Shipping"
+                          : index === 2
+                            ? "Pet Relocation"
+                            : index === 3
+                              ? "Express Delivery"
+                              : index === 4
+                                ? "Vehicle Transport"
+                                : index === 5
+                                  ? "International Shipping"
+                                  : "Premium Logistics"}
                     </span>
                   </div>
                   <div className="text-yellow-400 text-2xl font-serif">,,</div>
@@ -1427,7 +1428,7 @@ function Content() {
                     Customer Success Stories
                   </h2>
                   <p className="text-gray-200">
-                    See why thousands of customers trust SwiftPair Logistics with
+                    See why thousands of customers trust Swiftpair Express with
                     their shipping needs
                   </p>
                 </div>

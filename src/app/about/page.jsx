@@ -90,7 +90,8 @@ function Page() {
                 <div className="w-20 h-1 bg-orange-300 mb-8"></div>
                 <div className="md:max-w-4xl">
                   <p className="text-xl mb-10 leading-relaxed text-white/95">
-                    We move what matters most — with care, precision, and a 30-year track record that businesses worldwide rely on.
+                    We move what matters most — with care, precision, and a
+                    30-year track record that businesses worldwide rely on.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4">
                     <button
@@ -159,7 +160,7 @@ function Page() {
                   width={600}
                   height={600}
                   src="/images_now/african-american-deliverer-using-digital-tablet-while-unloading-packages-from-van_637285-2186.jpg"
-                  alt="SwiftPair Logistics Courier Team"
+                  alt="Swiftpair Express Courier Team"
                   className="shadow-2xl"
                   style={{ borderRadius: 0 }}
                 />
@@ -191,9 +192,13 @@ function Page() {
 
               <div className="space-y-6 text-gray-700 mb-8">
                 <p className="leading-relaxed text-lg">
-                  SwiftPair Logistics started as a local courier in Montreal in 1995. Today we connect businesses to{" "}
-                  <span className="font-semibold text-[#f97316]">220+ destinations</span>{" "}
-                  worldwide — across manufacturing, textiles, automotive, architecture, and more.
+                  Swiftpair Express started as a local courier in Montreal in
+                  1995. Today we connect businesses to{" "}
+                  <span className="font-semibold text-[#f97316]">
+                    220+ destinations
+                  </span>{" "}
+                  worldwide — across manufacturing, textiles, automotive,
+                  architecture, and more.
                 </p>
               </div>
 
@@ -270,7 +275,7 @@ function Page() {
           <p className="max-w-3xl mx-auto text-white/90 text-lg mb-12">
             Our commitment to reliability and customer satisfaction is reflected
             in every statistic. Join thousands of satisfied customers who trust
-            SwiftPair Logistics for their shipping needs.
+            Swiftpair Express for their shipping needs.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
@@ -342,7 +347,8 @@ function Page() {
             </h2>
             <div className="w-20 h-1 bg-[#f97316] mx-auto mb-8"></div>
             <p className="max-w-3xl mx-auto text-lg text-gray-700 leading-relaxed">
-              No two shipments are the same. We build around your requirements — not the other way around.
+              No two shipments are the same. We build around your requirements —
+              not the other way around.
             </p>
           </div>
 
@@ -512,7 +518,8 @@ function Page() {
                   Your Logistics Partner.
                 </h3>
                 <p className="mb-8 text-lg text-white/95 leading-relaxed">
-                  Whether you're shipping one box or managing a full supply chain, we make it simple.
+                  Whether you're shipping one box or managing a full supply
+                  chain, we make it simple.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <button
