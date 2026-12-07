@@ -146,6 +146,9 @@ const MapComponent = ({
 }) => {
   const mapRef = useRef(null);
   const currentMarkerRef = useRef(null);
+  const senderMarkerRef = useRef(null);
+  const receiverMarkerRef = useRef(null);
+  const routeRequestRef = useRef(0);
   const styleControlRef = useRef(null);
   const routeDataRef = useRef(null);
   const { shipmentStatus } = useContext(ShipmentContext);
@@ -370,82 +373,135 @@ const MapComponent = ({
           styleControlRef.current = new MapStyleControl(changeMapStyle);
           mapRef.current.addControl(styleControlRef.current, "top-right");
 
-          // Add sender and receiver markers
-          new mapboxgl.Marker({ element: createCustomMarker("sender") })
-            .setLngLat(senderCoords)
-            .setPopup(
-              new mapboxgl.Popup({ offset: 25 }).setHTML(`
-                <div class="p-2">
-                  <h4 class="font-bold text-lg mb-2">Sender Location</h4>
-                  <p class="text-sm text-gray-600">Tracking: ${trackingNumber}</p>
-                  <p class="text-sm text-gray-600">Status: ${shipmentStatus}</p>
-                </div>
-              `)
-            )
-            .addTo(mapRef.current);
-
-          new mapboxgl.Marker({ element: createCustomMarker("receiver") })
-            .setLngLat(receiverCoords)
-            .setPopup(
-              new mapboxgl.Popup({ offset: 25 }).setHTML(`
-                <div class="p-2">
-                  <h4 class="font-bold text-lg mb-2">Delivery Location</h4>
-                  <p class="text-sm text-gray-600">Final Destination</p>
-                </div>
-              `)
-            )
-            .addTo(mapRef.current);
-
-          // Fetch and add route
-          fetch(
-            `https://api.mapbox.com/directions/v5/mapbox/driving/${senderCoords.join(
-              ","
-            )};${receiverCoords.join(",")}?geometries=geojson&access_token=${
-              mapboxgl.accessToken
-            }`
-          )
-            .then((response) => response.json())
-            .then((data) => {
-              if (data.routes && data.routes.length > 0) {
-                const routeCoordinates = data.routes[0].geometry.coordinates;
-                const routeData = {
-                  type: "Feature",
-                  properties: {},
-                  geometry: {
-                    type: "LineString",
-                    coordinates: routeCoordinates,
-                  },
-                };
-
-                // Store route data for style changes
-                routeDataRef.current = routeData;
-
-                mapRef.current.addSource("route", {
-                  type: "geojson",
-                  data: routeData,
-                });
-
-                mapRef.current.addLayer({
-                  id: "route",
-                  type: "line",
-                  source: "route",
-                  layout: {
-                    "line-join": "round",
-                    "line-cap": "round",
-                  },
-                  paint: {
-                    "line-color": "#3b82f6",
-                    "line-width": 4,
-                    "line-opacity": 0.8,
-                  },
-                });
-              }
-            })
-            .catch((error) => {
-              setError("Failed to load route information");
-              console.error("Error fetching route:", error);
-            });
         }
+      } catch (error) {
+        setError("Failed to initialize map");
+        console.error("Map initialization error:", error);
+      }
+    }
+  }, [senderCoords, receiverCoords]);
+
+  // Sender/receiver markers, route and framing. Runs on first load AND whenever
+  // the coordinates change (e.g. admin edits the addresses), so the map never
+  // stays stuck on the previous locations.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !senderCoords || !receiverCoords) return;
+
+    setError(null);
+
+    // Sender marker
+    if (!senderMarkerRef.current) {
+      senderMarkerRef.current = new mapboxgl.Marker({
+        element: createCustomMarker("sender"),
+      }).addTo(map);
+    }
+    senderMarkerRef.current.setLngLat(senderCoords).setPopup(
+      new mapboxgl.Popup({ offset: 25 }).setHTML(`
+        <div class="p-2">
+          <h4 class="font-bold text-lg mb-2">Sender Location</h4>
+          <p class="text-sm text-gray-600">Tracking: ${trackingNumber}</p>
+          <p class="text-sm text-gray-600">Status: ${shipmentStatus}</p>
+        </div>
+      `)
+    );
+
+    // Receiver marker
+    if (!receiverMarkerRef.current) {
+      receiverMarkerRef.current = new mapboxgl.Marker({
+        element: createCustomMarker("receiver"),
+      })
+        .setLngLat(receiverCoords)
+        .setPopup(
+          new mapboxgl.Popup({ offset: 25 }).setHTML(`
+            <div class="p-2">
+              <h4 class="font-bold text-lg mb-2">Delivery Location</h4>
+              <p class="text-sm text-gray-600">Final Destination</p>
+            </div>
+          `)
+        )
+        .addTo(map);
+    }
+    receiverMarkerRef.current.setLngLat(receiverCoords);
+
+    // Re-frame the map around the (possibly new) endpoints
+    map.fitBounds(
+      new mapboxgl.LngLatBounds().extend(senderCoords).extend(receiverCoords),
+      { padding: 50 }
+    );
+
+    // Fetch and draw route; ignore responses from superseded requests
+    const requestId = ++routeRequestRef.current;
+    fetch(
+      `https://api.mapbox.com/directions/v5/mapbox/driving/${senderCoords.join(
+        ","
+      )};${receiverCoords.join(",")}?geometries=geojson&access_token=${
+        mapboxgl.accessToken
+      }`
+    )
+      .then((response) => response.json())
+      .then((data) => {
+        if (requestId !== routeRequestRef.current || !mapRef.current) return;
+
+        const routeData =
+          data.routes && data.routes.length > 0
+            ? {
+                type: "Feature",
+                properties: {},
+                geometry: {
+                  type: "LineString",
+                  coordinates: data.routes[0].geometry.coordinates,
+                },
+              }
+            : // No drivable route (e.g. across an ocean): clear the old line
+              { type: "FeatureCollection", features: [] };
+
+        // Store route data for style changes
+        routeDataRef.current = routeData;
+
+        const drawRoute = () => {
+          const m = mapRef.current;
+          if (!m) return;
+          const source = m.getSource("route");
+          if (source) {
+            source.setData(routeData);
+            return;
+          }
+          m.addSource("route", { type: "geojson", data: routeData });
+          m.addLayer({
+            id: "route",
+            type: "line",
+            source: "route",
+            layout: {
+              "line-join": "round",
+              "line-cap": "round",
+            },
+            paint: {
+              "line-color": "#3b82f6",
+              "line-width": 4,
+              "line-opacity": 0.8,
+            },
+          });
+        };
+
+        try {
+          drawRoute();
+        } catch (err) {
+          // Style still loading — try again once the map settles
+          mapRef.current.once("idle", drawRoute);
+        }
+      })
+      .catch((error) => {
+        setError("Failed to load route information");
+        console.error("Error fetching route:", error);
+      });
+  }, [senderCoords, receiverCoords, trackingNumber, shipmentStatus]);
+
+  // Current location marker
+  useEffect(() => {
+    if (typeof window !== "undefined" && senderCoords && receiverCoords) {
+      try {
+        if (!mapRef.current) return;
 
         // Handle current location marker
         if (currentMarkerRef.current) {
@@ -491,18 +547,23 @@ const MapComponent = ({
             });
         }
       } catch (error) {
-        setError("Failed to initialize map");
-        console.error("Map initialization error:", error);
+        console.error("Current location marker error:", error);
       }
     }
-  }, [
-    senderCoords,
-    receiverCoords,
-    shipmentStatus,
-    trackingNumber,
-    currentLocation,
-    showOnMap,
-  ]);
+  }, [senderCoords, receiverCoords, currentLocation, showOnMap]);
+
+  // Tear the map down on unmount so a re-mounted preview starts clean
+  useEffect(() => {
+    return () => {
+      if (mapRef.current) {
+        mapRef.current.remove();
+        mapRef.current = null;
+      }
+      senderMarkerRef.current = null;
+      receiverMarkerRef.current = null;
+      currentMarkerRef.current = null;
+    };
+  }, []);
 
   return (
     <div className="relative">

@@ -353,25 +353,7 @@ export default function Home() {
         } else {
           setTrackingEvents([]);
         }
-
-        try {
-          const senderCoords = await geocodeAddress(
-            data.shipmentData.senderAddress,
-          );
-          const receiverCoords = await geocodeAddress(
-            data.shipmentData.receiverAddress,
-          );
-
-          if (senderCoords && receiverCoords) {
-            const points = await generateWaypoints(
-              senderCoords,
-              receiverCoords,
-            );
-            setWaypoints(points);
-          }
-        } catch (geocodeError) {
-          console.error("Error geocoding addresses:", geocodeError);
-        }
+        // Waypoints/map coords are derived from the addresses by the effect below
       } else {
         const errorData = await res.json();
         setError(errorData.message || "Shipment not found");
@@ -382,6 +364,43 @@ export default function Home() {
       setIsSearching(false);
     }
   };
+  // Re-geocode and rebuild the route waypoints whenever the sender/receiver
+  // address changes — on load, and while the admin edits the address fields.
+  const editSenderAddress = shipment?.senderAddress;
+  const editReceiverAddress = shipment?.receiverAddress;
+  useEffect(() => {
+    if (!editSenderAddress?.trim() || !editReceiverAddress?.trim()) {
+      setWaypoints([]);
+      return;
+    }
+
+    let cancelled = false;
+    // Debounce so we don't hit Mapbox on every keystroke
+    const timer = setTimeout(async () => {
+      try {
+        const [senderCoords, receiverCoords] = await Promise.all([
+          geocodeAddress(editSenderAddress),
+          geocodeAddress(editReceiverAddress),
+        ]);
+        if (cancelled) return;
+
+        if (senderCoords && receiverCoords) {
+          const points = await generateWaypoints(senderCoords, receiverCoords);
+          if (!cancelled) setWaypoints(points);
+        } else if (!cancelled) {
+          setWaypoints([]);
+        }
+      } catch (geocodeError) {
+        console.error("Error geocoding addresses:", geocodeError);
+      }
+    }, 800);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [editSenderAddress, editReceiverAddress]);
+
   useEffect(() => {
     if (user === "") {
       navigate.push("/login");
@@ -595,25 +614,7 @@ export default function Home() {
         } else {
           setTrackingEvents([]); // Initialize as empty array if no events exist
         }
-
-        try {
-          const senderCoords = await geocodeAddress(
-            data.shipmentData.senderAddress,
-          );
-          const receiverCoords = await geocodeAddress(
-            data.shipmentData.receiverAddress,
-          );
-
-          if (senderCoords && receiverCoords) {
-            const points = await generateWaypoints(
-              senderCoords,
-              receiverCoords,
-            );
-            setWaypoints(points);
-          }
-        } catch (geocodeError) {
-          console.error("Error geocoding addresses:", geocodeError);
-        }
+        // Waypoints/map coords are derived from the addresses by the effect below
       } else {
         const errorData = await res.json();
         setError(errorData.message || "Shipment not found");
