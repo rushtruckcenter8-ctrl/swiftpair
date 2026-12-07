@@ -390,11 +390,14 @@ const MapComponent = ({
 
     setError(null);
 
-    // Sender marker
+    // Sender marker (a marker must have a position BEFORE addTo, or Mapbox
+    // throws "Cannot read properties of undefined (reading 'lng')")
     if (!senderMarkerRef.current) {
       senderMarkerRef.current = new mapboxgl.Marker({
         element: createCustomMarker("sender"),
-      }).addTo(map);
+      })
+        .setLngLat(senderCoords)
+        .addTo(map);
     }
     senderMarkerRef.current.setLngLat(senderCoords).setPopup(
       new mapboxgl.Popup({ offset: 25 }).setHTML(`
@@ -499,6 +502,7 @@ const MapComponent = ({
 
   // Current location marker
   useEffect(() => {
+    let cancelled = false;
     if (typeof window !== "undefined" && senderCoords && receiverCoords) {
       try {
         if (!mapRef.current) return;
@@ -517,6 +521,8 @@ const MapComponent = ({
           )
             .then((response) => response.json())
             .then((data) => {
+              // Ignore lookups superseded by a newer location / remount
+              if (cancelled || !mapRef.current) return;
               if (data.features && data.features.length > 0) {
                 const [lng, lat] = data.features[0].center;
 
@@ -550,6 +556,9 @@ const MapComponent = ({
         console.error("Current location marker error:", error);
       }
     }
+    return () => {
+      cancelled = true;
+    };
   }, [senderCoords, receiverCoords, currentLocation, showOnMap]);
 
   // Tear the map down on unmount so a re-mounted preview starts clean
