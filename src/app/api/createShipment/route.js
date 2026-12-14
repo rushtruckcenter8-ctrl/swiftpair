@@ -102,7 +102,7 @@ export const POST = async (req) => {
     const shipmentToSave = {
       ...otherData,
       trackingNumber,
-      status: "pending",
+      status: "ON HOLD",
       currentPosition: [0, 0],
       featuredImage: imageData, // Use the uploaded image data or null
       projectId: process.env.PROJECT_ID || "tracking_170", // Add project identifier

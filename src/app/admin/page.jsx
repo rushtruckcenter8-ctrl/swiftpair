@@ -200,7 +200,10 @@ export default function Home() {
             const stats = {
               total: shipments.length,
               pending: shipments.filter(
-                (s) => s.status === "pending" || s.status === "inactive",
+                (s) =>
+                s.status === "pending" ||
+                s.status === "inactive" ||
+                s.status === "ON HOLD",
               ).length,
               intransit: shipments.filter(
                 (s) => s.status === "intransit" || s.status === "active",
@@ -253,7 +256,10 @@ export default function Home() {
           const stats = {
             total: shipments.length,
             pending: shipments.filter(
-              (s) => s.status === "pending" || s.status === "inactive",
+              (s) =>
+                s.status === "pending" ||
+                s.status === "inactive" ||
+                s.status === "ON HOLD",
             ).length,
             intransit: shipments.filter(
               (s) => s.status === "intransit" || s.status === "active",
@@ -309,7 +315,10 @@ export default function Home() {
           const stats = {
             total: shipments.length,
             pending: shipments.filter(
-              (s) => s.status === "pending" || s.status === "inactive",
+              (s) =>
+                s.status === "pending" ||
+                s.status === "inactive" ||
+                s.status === "ON HOLD",
             ).length,
             intransit: shipments.filter(
               (s) => s.status === "intransit" || s.status === "active",
@@ -501,7 +510,7 @@ export default function Home() {
         showOnMap,
         currentPosition: [0, 0],
         currentStep: 0,
-        status: "pending",
+        status: "ON HOLD",
 
         // Date and Time Details
         pickupDate,
@@ -1546,6 +1555,7 @@ export default function Home() {
                                 }`}
                                 style={{ borderRadius: 0 }}
                               >
+                                <option value="ON HOLD">On Hold</option>
                                 <option value="pending">Pending</option>
                                 <option value="active">Active</option>
                                 <option value="intransit">In Transit</option>
